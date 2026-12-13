@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qonex — Professional Websites for Restaurants, Hotels & Salons</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #0a0a0a;
+    --muted: #6b6b72;
+    --gold: #d4af37;
+    --gold-soft: #f0d77b;
+    --line: #f0f0f0;
+    --radius: 0.75rem;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.6; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* Header matching image */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .nav { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 34px; height: 34px; background: #0a0a0a; color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; }
+  .nav-links { display: flex; gap: 32px; list-style: none; font-weight: 500; font-size: .9rem; }
+  .nav-links a { color: var(--text); transition: opacity .2s; }
+  .nav-links a:hover { opacity: 0.6; }
+  .nav-cta { padding: 10px 20px; border-radius: 999px; background: #0a0a0a; color: #fff; font-weight: 600; font-size: .9rem; }
+
+  /* Buttons matching image */
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: .95rem; border: 1px solid #0a0a0a; cursor: pointer; background: #0a0a0a; color: #fff; transition: transform .25s, box-shadow .25s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(0,0,0,.25); }
+  .btn-ghost { background: transparent; color: #0a0a0a; border: 1px solid #e5e5e5; }
+  .btn-ghost:hover { border-color: #0a0a0a; }
+
+  /* Animations */
+  @keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(20px,-10px) scale(1.02); } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+  @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  /* Industries - no "Who we build for" label, just cards */
+  .industries { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .ind { padding: 32px 28px; border-radius: 16px; background: #fff; border: 1px solid #e8e8e8; transition: transform .3s, box-shadow .3s; cursor: pointer; }
+  .ind:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -12px rgba(0,0,0,.08); }
+  .ind h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
+  .ind p { color: var(--muted); font-size: .95rem; line-height: 1.6; }
+  .ind .points { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .ind .points span { padding: 6px 12px; background: #f5f5f5; border-radius: 999px; font-size: .8rem; color: var(--muted); font-weight: 500; }
+
+  /* Pricing Plans */
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: stretch; }
+  .plan {
+    position: relative; padding: 36px 28px; border-radius: 20px;
+    background: #fff; border: 1px solid #e8e8e8;
+    display: flex; flex-direction: column; transition: transform .35s, box-shadow .35s;
+  }
+  .plan:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(0,0,0,.1); }
+  .plan.featured {
+    border: 2px solid var(--gold);
+    background: linear-gradient(135deg, #fffdf5, #fff);
+  }
+  .badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: #0a0a0a; font-size: .7rem; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .plan-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
+  .plan-tag { color: var(--muted); font-size: .88rem; margin-bottom: 20px; min-height: 40px; line-height: 1.5; }
+  .price { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; }
+  .price small { font-size: .9rem; color: var(--muted); font-weight: 500; }
+  .plan ul { list-style: none; margin: 24px 0 32px; flex: 1; }
+  .plan li { padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: .9rem; color: #333; display: flex; gap: 6px; }
+  .plan li::before { content: "✓"; color: #10b981; font-weight: 700; }
+  .plan li.off { color: #a3a3a3; text-decoration: line-through; }
+  .plan li.off::before { content: "—"; color: #a3a3a3; }
+  .plan.bronze .plan-name { color: var(--gold); }
+  .plan.silver .plan-name { color: #64748b; }
+  .plan.platinum .plan-name { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .plan .btn { justify-content: center; width: 100%; margin-top: auto; }
+
+  /* Showcase - matching image cards */
+  .showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .mock { border-radius: 18px; overflow: hidden; border: 1px solid #e8e8e8; background: #fff; transition: transform .35s, box-shadow .3s; }
+  .mock:hover { transform: scale(1.02) rotate(-.2deg); box-shadow: 0 20px 40px -12px rgba(0,0,0,.08); }
+  .mock-top { display: flex; gap: 4px; padding: 10px 12px; background: #f9f9f9; align-items: center; }
+  .mock-top span { width: 8px; height: 8px; border-radius: 50%; }
+  .mock-top .url { flex: 1; text-align: center; font-size: .75rem; color: #a3a3a3; margin-left: 8px; }
+  .mock-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .mock-body .header { display: flex; justify-content: space-between; align-items: center; }
+  .mock-body .brand { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; }
+  .mock-body .nav-mini { display: flex; gap: 4px; font-size: .75rem; color: var(--muted); }
+  .mock-body .nav-mini span { padding: 4px 8px; border-radius: 6px; }
+  .mock-body .nav-mini span.active { background: #0a0a0a; color: #fff; }
+  .mock-body .hero-text { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+  .mock-body .sub { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+  .mock-body .items { display: flex; flex-direction: column; gap: 8px; }
+  .mock-body .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid #f0f0f0; border-radius: 8px; font-size: .85rem; }
+  .mock-body .item .tag { font-size: .65rem; background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+  .mock-body .item.featured { border-color: var(--gold); background: #fffdf5; }
+  .mock-body.r { background: #fff; }
+  .mock-body.h { background: #fff; }
+  .mock-body.s { background: #fff; }
+  .mock-caption { padding: 14px 16px; color: var(--muted); font-size: .88rem; border-top: 1px solid #f0f0f0; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .feat { padding: 20px; border-radius: 12px; background: #fff; border: 1px solid #e8e8e8; transition: background .2s; }
+  .feat:hover { background: #f9f9f9; }
+  .feat h4 { margin-bottom: 6px; font-size: 1rem; font-weight: 600; }
+  .feat p { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+
+  /* Contact */
+  .contact-box {
+    padding: 64px 48px; border-radius: 28px; text-align: center; position: relative; overflow: hidden;
+    background: #0a0a0a; color: #fff;
+  }
+  .contact-box h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 12px; color: #fff; }
+  .contact-box p { color: #a3a3a3; margin-bottom: 32px; font-size: 1.05rem; }
+  .email-link {
+    display: inline-block; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold);
+    padding: 16px 36px; border: 2px dashed var(--gold); border-radius: 16px;
+    transition: background .3s, color .3s;
+  }
+  .email-link:hover { background: rgba(212,175,55,.1); color: var(--gold-soft); }
+
+  footer {
+    border-top: 1px solid #e8e8e8; padding: 36px 24px; text-align: center; color: var(--muted); font-size: .85rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    .reveal { opacity: 1; transform: none !important; }
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+
+  /* Mouse tracking effects */
+  .mouse-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,.12), transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width .25s, height .25s, background-color .25s, opacity .3s;
+    opacity: 0;
+  }
+
+  .cursor-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: opacity .3s;
+  }
+
+  /* Tilt cards - 3D mouse tracking */
+  [data-tilt] {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* Parallax elements */
+  [data-parallax] {
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+  }
+
+  /* Hero specific - matching image layout */
+  .hero { max-width: 1200px; margin: 0 auto; padding: 100px 24px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; min-height: 100vh; }
+  .hero-left { max-width: 600px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid #e8e8e8; border-radius: 999px; font-size: .8rem; color: var(--muted); margin-bottom: 28px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .hero h1 .gold { color: var(--gold); }
+  .hero p.lead { font-size: 1.05rem; color: var(--muted); line-height: 1.7; margin-bottom: 36px; max-width: 580px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; border-top: 1px solid #f0f0f0; padding-top: 28px; }
+  .hero-stat .label { font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+  .hero-stat .value { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; }
+  .hero-right { position: relative; }
+  .hero-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.1); }
+  .hero-card-top { display: flex; align-items: center; gap: 8px; padding: 14px 16px; background: #fafafa; border-bottom: 1px solid #f0f0f0; }
+  .hero-card-top .dots { display: flex; gap: 4px; }
+  .hero-card-top .dots span { width: 8px; height: 8px; border-radius: 50%; }
+  .hero-card-top .url { flex: 1; text-align: center; font-size: .75rem; color: #a3a3a3; }
+  .hero-card-body { padding: 28px; }
+  .hero-card-body .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .hero-card-body .brand { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.2rem; }
+  .hero-card-body .nav-mini { display: flex; gap: 4px; font-size: .75rem; }
+  .hero-card-body .nav-mini span { padding: 4px 10px; border-radius: 6px; color: var(--muted); }
+  .hero-card-body .nav-mini span.active { background: #0a0a0a; color: #fff; }
+  .hero-card-body .dark-box { background: #0a0a0a; color: #fff; padding: 24px; border-radius: 12px; margin-bottom: 20px; }
+  .hero-card-body .dark-box h4 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+  .hero-card-body .dark-box p { font-size: .85rem; color: #a3a3a3; }
+  .hero-card-body .specials-label { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #a3a3a3; margin-bottom: 12px; font-weight: 600; }
+  .hero-card-body .items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .hero-card-body .item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid #f0f0f0; border-radius: 10px; font-size: .9rem; }
+  .hero-card-body .item .name { font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .hero-card-body .item .tag { font-size: .65rem; background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+  .hero-card-body .item .price { font-weight: 600; }
+  .hero-card-body .item.featured { border-color: var(--gold); background: #fffdf5; }
+  .hero-card-body .tabs { display: flex; gap: 6px; font-size: .75rem; }
+  .hero-card-body .tabs span { padding: 6px 12px; border-radius: 999px; background: #f5f5f5; color: var(--muted); }
+  .hero-card-body .tabs span.active { background: #0a0a0a; color: #fff; }
+  .badge-floating { position: absolute; top: 20px; right: 20px; background: #fff; border: 1px solid #e8e8e8; padding: 8px 14px; border-radius: 999px; font-size: .8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+  .badge-floating .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+  .badge-bottom { position: absolute; bottom: 20px; left: 20px; background: #fff; border: 1px solid #e8e8e8; padding: 8px 14px; border-radius: 12px; font-size: .8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+  .badge-bottom .stars { color: #fbbf24; font-size: .9rem; letter-spacing: 1px; }
+
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; padding-top: 80px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mouse-glow" id="mouseGlow"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo"><span class="logo-mark">Q</span> Qonex</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#plans" class="nav-cta">Get your website →</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO - matching image layout -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span style="color:var(--gold); font-size:.9rem;">✦</span> Websites for restaurants, hotels & salons
+      </div>
+      <h1 class="reveal">A website that makes guests <span class="gold">book, order and call</span>.</h1>
+      <p class="lead reveal">We build clean, fast, professional websites for hospitality businesses. Choose a plan, share your menu or services, and we deliver a site ready to take orders — usually within a week.</p>
+      <div class="hero-actions reveal">
+        <a href="#plans" class="btn">See plans & pricing →</a>
+        <a href="mailto:contact@qonex.dpdns.org" class="btn btn-ghost">Email us</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="hero-stat"><div class="label">Starting price</div><div class="value">₹1,000</div></div>
+        <div class="hero-stat"><div class="label">Delivery in</div><div class="value">3–7 days</div></div>
+        <div class="hero-stat"><div class="label">Pricing tiers</div><div class="value">3</div></div>
+        <div class="hero-stat"><div class="label">Support after launch</div><div class="value">3 months</div></div>
+      </div>
+    </div>
+    <div class="hero-right reveal" data-parallax="0.3">
+      <div class="badge-floating"><span class="dot"></span> Site live in 3 days</div>
+      <div class="hero-card" data-tilt>
+        <div class="hero-card-top">
+          <div class="dots"><span style="background:#f87171;"></span><span style="background:#fbbf24;"></span><span style="background:#34d399;"></span></div>
+          <div class="url">yourrestaurant.com</div>
+        </div>
+        <div class="hero-card-body">
+          <div class="brand-row">
+            <div class="brand">The Copper Spoon</div>
+            <div class="nav-mini"><span>Menu</span><span>Reserve</span><span class="active">Order</span></div>
+          </div>
+          <div class="dark-box">
+            <h4>Wood-fired kitchen,<br>open till midnight.</h4>
+            <p>Table reservations available tonight</p>
+          </div>
+          <div class="specials-label">Today's Specials</div>
+          <div class="items">
+            <div class="item featured"><span class="name">Truffle Arancini <span class="tag">Chef's pick</span></span><span class="price">₹420</span></div>
+            <div class="item"><span class="name">Wood-fired Margherita <span class="tag">Most loved</span></span><span class="price">₹380</span></div>
+            <div class="item"><span class="name">Charred Sea Bass</span><span class="price">₹640</span></div>
+          </div>
+          <div class="tabs"><span class="active">Menu</span><span>Gallery</span><span>Reviews</span><span>Contact</span></div>
+        </div>
+      </div>
+      <div class="badge-bottom"><span class="stars">★★★★★</span> Bookings up 3×</div>
+    </div>
+  </section>
+
+  <!-- Marquee strip -->
+  <div style="border-top:1px solid #f0f0f0; border-bottom:1px solid #f0f0f0; padding:20px 24px; overflow:hidden; background:#fafafa;">
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; font-size:.85rem; color:#a3a3a3; font-weight:500;">
+      <span>• Banquet halls</span><span>• Bakeries</span><span>• Clinics</span><span>• Shops</span><span>• Studios</span><span>• Restaurants</span><span>• Hotels & resorts</span>
+    </div>
+  </div>
+
+  <!-- INDUSTRIES - no "Who we build for" header -->
+  <section id="services" style="max-width:1200px; margin:0 auto; padding:80px 24px;">
+    <div class="industries">
+      <div class="ind reveal" data-tilt>
+        <h3>Restaurants</h3>
+        <p>Digital menus, table booking, dish galleries and order buttons that send straight to your kitchen.</p>
+        <div class="points"><span>Digital menu</span><span>Table booking</span><span>Order buttons</span></div>
+      </div>
+      <div class="ind reveal" data-tilt>
+        <h3>Hotels & stays</h3>
+        <p>Room showcases, amenity lists, availability and enquiry forms built to fill more direct bookings.</p>
+        <div class="points"><span>Room showcase</span><span>Amenities</span><span>Direct booking enquiries</span></div>
+      </div>
+      <div class="ind reveal">
+        <h3>Salons & spas</h3>
+        <p>Service menus, stylist portfolios, offer cards and appointment booking with reminders.</p>
+        <div class="points"><span>Service list</span><span>Portfolio</span><span>Appointment booking</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING PLANS -->
+  <section id="plans" style="max-width:1200px; margin:0 auto; padding:80px 24px;">
+    <div style="text-align:center; margin-bottom:48px;">
+      <div class="eyebrow reveal">Pricing</div>
+      <h2 class="section-title reveal" style="font-family:'Playfair Display',serif; font-size:2.6rem; font-weight:700; margin-bottom:12px;">Choose the plan that fits your business.</h2>
+      <p class="section-sub reveal" style="color:var(--muted); max-width:560px; margin:0 auto;">One-time pricing in Indian Rupees. Upgrade anytime.</p>
+    </div>
+    <div class="plans">
+
+      <div class="plan bronze reveal">
+        <div class="plan-name">Bronze</div>
+        <div class="plan-tag">A clean, professional starter site to get you online fast.</div>
+        <div class="price">₹1,000 <small>one-time</small></div>
+        <ul>
+          <li>1-page responsive website</li>
+          <li>Basic modern layout</li>
+          <li>Contact form</li>
+          <li>Google Maps location</li>
+          <li>Mobile-friendly design</li>
+          <li>1 round of revisions</li>
+          <li class="off">Online booking</li>
+          <li class="off">Animations and effects</li>
+          <li class="off">SEO setup</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Choose Bronze</a>
+      </div>
+
+      <div class="plan silver featured reveal">
+        <span class="badge">MOST POPULAR</span>
+        <div class="plan-name">Silver</div>
+        <div class="plan-tag">A stronger, multi-page site with better design and branding.</div>
+        <div class="price">₹1,550 <small>one-time</small></div>
+        <ul>
+          <li>Up to 5 pages</li>
+          <li>Premium custom design</li>
+          <li>Photo gallery and menu/service pages</li>
+          <li>Contact form and map</li>
+          <li>Basic SEO setup</li>
+          <li>Smooth scroll and hover effects</li>
+          <li>2 rounds of revisions</li>
+          <li class="off">Online booking</li>
+          <li class="off">Advanced animations</li>
+        </ul>
+        <a href="#contact" class="btn">Choose Silver</a>
+      </div>
+
+      <div class="plan platinum reveal">
+        <div class="plan-name">Platinum</div>
+        <div class="plan-tag">Our ultimate package: a fully custom, animated site built to convert.</div>
+        <div class="price">₹2,500 <small>one-time</small></div>
+        <ul>
+          <li>Unlimited pages</li>
+          <li>Fully custom, unique design</li>
+          <li>Online booking / reservation system</li>
+          <li>Advanced animations and 3D effects</li>
+          <li>Full SEO and Google Business setup</li>
+          <li>Analytics and conversion tracking</li>
+          <li>Multilingual ready</li>
+          <li>Priority support and unlimited revisions</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Choose Platinum</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SHOWCASE -->
+  <section id="showcase" style="max-width:1200px; margin:0 auto; padding:80px 24px;">
+    <div style="text-align:center; margin-bottom:48px;">
+      <div class="eyebrow reveal">See what you get</div>
+      <h2 class="section-title reveal" style="font-family:'Playfair Display',serif; font-size:2.6rem; font-weight:700; margin-bottom:12px;">Your business, in its own language.</h2>
+      <p class="section-sub reveal" style="color:var(--muted); max-width:560px; margin:0 auto;">A restaurant site should not look like a hotel site. Pick your industry and see the pages we would build for you.</p>
+    </div>
+    <div class="showcase">
+      <div class="mock reveal">
+        <div class="mock-top"><span style="background:#f87171;"></span><span style="background:#fbbf24;"></span><span style="background:#34d399;"></span><div class="url" style="flex:1;text-align:center;font-size:.75rem;color:#a3a3a3;margin-left:8px;">yourrestaurant.com</div></div>
+        <div class="mock-body r">
+          <div class="header"><div class="brand">The Copper Spoon</div><div class="nav-mini"><span>Menu</span><span>Reserve</span><span class="active">Order</span></div></div>
+          <div>
+            <h4 class="hero-text" style="font-family:'Playfair Display',serif;font-size:1.3rem;">Wood-fired kitchen, open till midnight.</h4>
+            <p class="sub">Table reservations available tonight</p>
+          </div>
+          <div class="items">
+            <div class="item featured"><span class="name">Truffle Arancini <span class="tag">Chef's pick</span></span><span class="price">₹420</span></div>
+            <div class="item"><span class="name">Wood-fired Margherita <span class="tag">Most loved</span></span><span class="price">₹380</span></div>
+            <div class="item"><span class="name">Charred Sea Bass</span><span class="price">₹640</span></div>
+          </div>
+        </div>
+        <div class="mock-caption">Menu, reservations and gallery in one place.</div>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-top"><span style="background:#f87171;"></span><span style="background:#fbbf24;"></span><span style="background:#34d399;"></span><div class="url" style="flex:1;text-align:center;font-size:.75rem;color:#a3a3a3;margin-left:8px;">yourhotel.com</div></div>
+        <div class="mock-body h">
+          <div class="header"><div class="brand">The Grand Stay</div><div class="nav-mini"><span>Rooms</span><span class="active">Book</span></div></div>
+          <div>
+            <h4 class="hero-text" style="font-family:'Playfair Display',serif;font-size:1.3rem;">Luxury rooms with ocean view.</h4>
+            <p class="sub">Direct booking — best rate guaranteed</p>
+          </div>
+          <div class="items">
+            <div class="item featured"><span class="name">Deluxe King <span class="tag">Best seller</span></span><span class="price">₹4,500</span></div>
+            <div class="item"><span class="name">Ocean Suite</span><span class="price">₹8,200</span></div>
+            <div class="item"><span class="name">Family Room</span><span class="price">₹3,800</span></div>
+          </div>
+        </div>
+        <div class="mock-caption">Room showcase with direct booking.</div>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-top"><span style="background:#f87171;"></span><span style="background:#fbbf24;"></span><span style="background:#34d399;"></span><div class="url" style="flex:1;text-align:center;font-size:.75rem;color:#a3a3a3;margin-left:8px;">yoursalon.com</div></div>
+        <div class="mock-body s">
+          <div class="header"><div class="brand">Glow Studio</div><div class="nav-mini"><span>Services</span><span class="active">Book</span></div></div>
+          <div>
+            <h4 class="hero-text" style="font-family:'Playfair Display',serif;font-size:1.3rem;">Hair, skin & beauty experts.</h4>
+            <p class="sub">Book your appointment online</p>
+          </div>
+          <div class="items">
+            <div class="item featured"><span class="name">Haircut + Styling <span class="tag">Popular</span></span><span class="price">₹999</span></div>
+            <div class="item"><span class="name">Facial Treatment</span><span class="price">₹1,499</span></div>
+            <div class="item"><span class="name">Manicure & Pedicure</span><span class="price">₹799</span></div>
+          </div>
+        </div>
+        <div class="mock-caption">Services, pricing and online appointments.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section style="max-width:1200px; margin:0 auto; padding:80px 24px;">
+    <div style="text-align:center; margin-bottom:48px;">
+      <div class="eyebrow reveal">Every plan includes</div>
+      <h2 class="section-title reveal" style="font-family:'Playfair Display',serif; font-size:2.6rem; font-weight:700; margin-bottom:12px;">The fundamentals, done properly.</h2>
+    </div>
+    <div class="features">
+      <div class="feat reveal"><h4>Mobile-first design</h4><p>Most of your guests will find you on a phone. Every page is built to load and read well there.</p></div>
+      <div class="feat reveal"><h4>Fast loading</h4><p>Lightweight pages and optimised images so nobody bounces before your offer is seen.</p></div>
+      <div class="feat reveal"><h4>SEO ready</h4><p>Proper headings, meta tags and local keywords so you show up when people search nearby.</p></div>
+      <div class="feat reveal"><h4>Your domain</h4><p>We connect your domain, install SSL and set up the live site — included in every plan.</p></div>
+      <div class="feat reveal"><h4>Bookings & orders</h4><p>Enquiry, booking and ordering flows on Silver, full ordering on Platinum.</p></div>
+      <div class="feat reveal"><h4>Easy to update</h4><p>Menus, prices, photos and offers stay editable, so you never pay again for small changes.</p></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" style="max-width:1200px; margin:0 auto; padding:80px 24px;">
+    <div style="text-align:center; margin-bottom:48px;">
+      <div class="eyebrow reveal">How it works</div>
+      <h2 class="section-title reveal" style="font-family:'Playfair Display',serif; font-size:2.6rem; font-weight:700; margin-bottom:12px;">Four steps from brief to live.</h2>
+      <p class="section-sub reveal" style="color:var(--muted); max-width:560px; margin:0 auto;">No project managers, no long forms. You email, we handle the rest and keep you posted at every stage.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;">
+      <div style="padding:28px; border:1px solid #e8e8e8; border-radius:16px; background:#fff;">
+        <div style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--gold); margin-bottom:12px;">01</div>
+        <h3 style="font-weight:600; margin-bottom:8px;">Email us</h3>
+        <p style="color:var(--muted); font-size:.9rem; line-height:1.6;">Tell us your business name, plan, and what you need.</p>
+      </div>
+      <div style="padding:28px; border:1px solid #e8e8e8; border-radius:16px; background:#fff;">
+        <div style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--gold); margin-bottom:12px;">02</div>
+        <h3 style="font-weight:600; margin-bottom:8px;">Share details</h3>
+        <p style="color:var(--muted); font-size:.9rem; line-height:1.6;">Send your menu, photos, prices and logo.</p>
+      </div>
+      <div style="padding:28px; border:1px solid #e8e8e8; border-radius:16px; background:#fff;">
+        <div style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--gold); margin-bottom:12px;">03</div>
+        <h3 style="font-weight:600; margin-bottom:8px;">We build</h3>
+        <p style="color:var(--muted); font-size:.9rem; line-height:1.6;">We design, build and test your site.</p>
+      </div>
+      <div style="padding:28px; border:1px solid #e8e8e8; border-radius:16px; background:#fff;">
+        <div style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--gold); margin-bottom:12px;">04</div>
+        <h3 style="font-weight:600; margin-bottom:8px;">Go live</h3>
+        <p style="color:var(--muted); font-size:.9rem; line-height:1.6;">Your site is live in 3–7 days. You own everything.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="max-width:1200px; margin:0 auto; padding:80px 24px;">
+    <div class="contact-box reveal">
+      <h2>Ready to get your website?</h2>
+      <p>Email us with your business name and plan. We reply within 24 hours.</p>
+      <a class="email-link" href="mailto:contact@qonex.dpdns.org">contact@qonex.dpdns.org</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; <span id="year"></span> Qonex. All rights reserved. · contact@qonex.dpdns.org
+</footer>
+
+<script>
+  // Year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.querySelector('.nav-links');
+  if (toggle && links) {
+    toggle.addEventListener('click', () => { links.classList.toggle('open'); });
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  }
+
+  // Scroll reveal with IntersectionObserver
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Button ripple effect
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const r = btn.getBoundingClientRect();
+      const s = document.createElement('span');
+      const size = Math.max(r.width, r.height) * 1.5;
+      s.style.cssText = `position:absolute;width:${size}px;height:${size}px;border-radius:50%;background:rgba(255,255,255,.4);left:${e.clientX-r.left-size/2}px;top:${e.clientY-r.top-size/2}px;pointer-events:none;`;
+      btn.appendChild(s);
+      setTimeout(() => s.remove(), 550);
+    });
+  });
+
+  // Gold text shimmer
+  document.querySelectorAll('.gradient-text').forEach(el => {
+    el.style.backgroundSize = '400% auto';
+    el.style.backgroundRepeat = 'no-repeat';
+    el.style.webkitBackgroundClip = 'text';
+    el.style.backgroundOrigin = 'text';
+    el.style.animation = 'shimmer 10s ease-in-out infinite';
+  });
+
+  // Staggered reveal on load
+  window.addEventListener('load', () => {
+    const elements = document.querySelectorAll('.reveal');
+    elements.forEach((el, i) => {
+      setTimeout(() => { el.classList.add('show'); }, 100 + i * 110);
+    });
+  });
+
+  // Pulse badge
+  const featuredBadge = document.querySelector('.plan.featured .badge');
+  if (featuredBadge) {
+    featuredBadge.style.animation = 'pulse 2s ease-in-out infinite';
+  }
+
+  // ===== MOUSE TRACKING EFFECTS =====
+  const mouseGlow = document.getElementById('mouseGlow');
+  const cursorRing = document.getElementById('cursorRing');
+  const cursorDot = document.getElementById('cursorDot');
+  let mouseX = 0, mouseY = 0;
+  let glowX = 0, glowY = 0;
+  let ringX = 0, ringY = 0;
+
+  // Track mouse movement
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (cursorDot) { cursorDot.style.left = mouseX + 'px'; cursorDot.style.top = mouseY + 'px'; cursorDot.style.opacity = '1'; }
+    if (cursorRing) cursorRing.style.opacity = '1';
+    if (mouseGlow) mouseGlow.style.opacity = '1';
+  });
+
+  // Smooth animation loop for glow and ring (with lag for smooth follow)
+  function animateCursor() {
+    glowX += (mouseX - glowX) * 0.08;
+    glowY += (mouseY - glowY) * 0.08;
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+
+    if (mouseGlow) { mouseGlow.style.left = glowX + 'px'; mouseGlow.style.top = glowY + 'px'; }
+    if (cursorRing) { cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px'; }
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // Cursor grows on interactive elements
+  document.querySelectorAll('a, button, .btn, .ind, .plan, .mock').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      if (cursorRing) {
+        cursorRing.style.width = '48px';
+        cursorRing.style.height = '48px';
+        cursorRing.style.backgroundColor = 'rgba(212,175,55,.15)';
+      }
+    });
+    el.addEventListener('mouseleave', () => {
+      if (cursorRing) {
+        cursorRing.style.width = '28px';
+        cursorRing.style.height = '28px';
+        cursorRing.style.backgroundColor = 'transparent';
+      }
+    });
+  });
+
+  // 3D Tilt on cards with mouse movement
+  document.querySelectorAll('[data-tilt]').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.02)`;
+      card.style.transition = 'transform .15s ease-out';
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(900px) rotateY(0) rotateX(0) scale(1)';
+      card.style.transition = 'transform .5s ease-out';
+    });
+  });
+
+  // Plan cards tilt
+  document.querySelectorAll('.plan').forEach(plan => {
+    plan.addEventListener('mousemove', e => {
+      const rect = plan.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      plan.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-8px)`;
+    });
+    plan.addEventListener('mouseleave', () => {
+      plan.style.transform = '';
+    });
+  });
+
+  // Showcase mock cards tilt
+  document.querySelectorAll('.mock').forEach(mock => {
+    mock.addEventListener('mousemove', e => {
+      const rect = mock.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      mock.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.03)`;
+    });
+    mock.addEventListener('mouseleave', () => {
+      mock.style.transform = '';
+    });
+  });
+
+  // Parallax on hero card
+  const heroSection = document.querySelector('.hero');
+  const parallaxEl = document.querySelector('[data-parallax]');
+  if (heroSection && parallaxEl) {
+    heroSection.addEventListener('mousemove', e => {
+      const rect = heroSection.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const depth = parseFloat(parallaxEl.dataset.parallax) || 0.3;
+      parallaxEl.style.transform = `translate3d(${x * 20 * depth}px, ${y * 20 * depth}px, 0)`;
+    });
+  }
+
+  // Glow intensity increases when mouse is over dark sections
+  document.querySelectorAll('.contact-box, .dark-box').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      if (mouseGlow) mouseGlow.style.opacity = '0.6';
+    });
+    el.addEventListener('mouseleave', () => {
+      if (mouseGlow) mouseGlow.style.opacity = '1';
+    });
+  });
+</script>
+
+</body>
+</html>
